@@ -168,11 +168,10 @@ func ScanForCid(buf []byte) (i, j int, cid c.Cid, cidStr string) {
 		if j-i <= 1 || j-i > 128 || !supported[buf[i]] {
 			continue
 		}
-		var err error
-		cidStr = string(buf[i:j])
-		cid, err = c.Decode(cidStr)
+		cand := string(buf[i:j])
+		decoded, err := c.Decode(cand)
 		if err == nil {
-			return
+			return i, j, decoded, cand
 		}
 	}
 }
